@@ -157,6 +157,10 @@
 #'   scaling, the mean eigenvalue
 #'   is \eqn{1} and the method then concurs with the classic Guttman-Kaiser rule
 #'   from the Psychometric literature (Kaiser, 1970).
+#'   When \code{factor} is larger than 1 one retains those dimensions whose
+#'   eigenvalue exceeds \eqn{1/}\code{factor}. This concurs with using the less
+#'   conservative a priori estimate \eqn{\hat{\mathbf{\Psi}} =
+#'   \mathrm{diag}\big[\mathtt{var}(\mathbf{X})\big]/}\code{factor}.
 #' }
 #'
 #' Note that the implementation is efficient due to
@@ -176,6 +180,8 @@
 #' considered dimension of the latent factor.
 #' @param method A \code{character} indicating the type of method to be
 #' used. Must be one of: "MP", "eigenratio", "growthratio", "meansignal".
+#' @param factor A \code{numeric} or \code{integer} indicating the scaling
+#' factor to be used in the "meansignal" method.
 #' @param verbose A \code{logical} indicating if output should be printed
 #' on screen.
 #' @return The function returns an \code{integer} indicating the estimated
@@ -213,8 +219,10 @@
 #' The distribution of eigenvalues in certain sets of random matrices.
 #' Matematicheskii Sbornik, 72: 507–536.
 #'
-#' Peeters, C.F.W. (2026). Perspectives on latent factor
-#' indeterminacy and its implications for data representation.
+#' Peeters, C.F.W. (2026).
+#' Perspectives on Latent factor Indeterminacy and its Implications for
+#' Data Representation. arXiv:2606.28854 \[stat.ML\].
+#' \doi{10.48550/arXiv.2606.28854}
 #'
 #' @examples
 #'
@@ -227,12 +235,14 @@
 #' HAMMER.dimension(X, maxdim = 20, method = "MP")
 #'
 #' @export
-HAMMER.dimension <- function(X, maxdim, method = "MP", verbose = TRUE){
+HAMMER.dimension <- function(X, maxdim, method = "MP", factor = 1,
+                             verbose = TRUE){
   ##############################################################################
   # Function supporting selection of the latent dimension
   # X       > Centered (and possibly standardized) data matrix
   # maxdim  > Maximum considered dimension of latent factor
   # method  > Character indicating the method to be employed
+  # factor  > A scaling factor for the "meansignal" method
   # verbose > A logical indicating if output should be printed on screen
   #
   # Notes:
@@ -291,6 +301,15 @@ HAMMER.dimension <- function(X, maxdim, method = "MP", verbose = TRUE){
     stop("For chosen method argument maxdim is too high:
          should be (much) smaller than sample size - 3")
   }
+  if (!inherits(factor, "numeric") & !inherits(factor, "integer")){
+    stop("Input (factor) is of wrong class")
+  }
+  if (length(factor) != 1){
+    stop("Length input (factor) must be one")
+  }
+  if (factor < 1){
+    stop("Input (factor) must be larger or equal to 1")
+  }
 
   # Prepare scaled data
   nsq    <- 1/sqrt(n - 1)
@@ -325,7 +344,7 @@ HAMMER.dimension <- function(X, maxdim, method = "MP", verbose = TRUE){
   if (method == "meansignal"){
     SD  <- svds(Xnsq, k = maxdim, nu = 0, nv = 0, opts = OPTS)
     EV  <- SD$d^2
-    sig <- mean(apply(Xnsq*1/nsq, 2, var))
+    sig <- mean(apply(Xnsq*1/nsq, 2, var))/factor
     m   <- length(which(EV > sig))
   }
 
@@ -420,8 +439,10 @@ HAMMER.dimension <- function(X, maxdim, method = "MP", verbose = TRUE){
 #' Kaiser, H. F. (1958). The Varimax criterion for analytic rotation
 #' in factor analysis. Psychometrika, 23: 187–200.
 #'
-#' Peeters, C.F.W. (2026). Perspectives on latent factor
-#' indeterminacy and its implications for data representation.
+#' Peeters, C.F.W. (2026).
+#' Perspectives on Latent factor Indeterminacy and its Implications for
+#' Data Representation. arXiv:2606.28854 \[stat.ML\].
+#' \doi{10.48550/arXiv.2606.28854}
 #'
 #' @examples
 #'
@@ -638,8 +659,11 @@ HAMMER.estimate <- function(X, m, pinit = .1, ccrit = .0001, rotation = "none"){
 #' @author Carel F.W. Peeters <carel.peeters@@wur.nl>
 #' @seealso \code{\link{HAMMER.dimension}}, \code{\link{HAMMER.estimate}},
 #' \code{\link{HAMMER.determinacy}}
-#' @references Peeters, C.F.W. (2026). Perspectives on latent factor
-#' indeterminacy and its implications for data representation.
+#' @references
+#' Peeters, C.F.W. (2026).
+#' Perspectives on Latent factor Indeterminacy and its Implications for
+#' Data Representation. arXiv:2606.28854 \[stat.ML\].
+#' \doi{10.48550/arXiv.2606.28854}
 #'
 #' Thomson, G. (1939). The Factorial Analysis of Human Ability.
 #' London: University of Londen Press.
@@ -787,8 +811,10 @@ HAMMER.score <- function(H){
 #' implications for five other basic problems of common factor theory.
 #' British Journal of Mathematical and Statistical Psychology, 8: 65–81
 #'
-#' Peeters, C.F.W. (2026). Perspectives on latent factor
-#' indeterminacy and its implications for data representation.
+#' Peeters, C.F.W. (2026).
+#' Perspectives on Latent factor Indeterminacy and its Implications for
+#' Data Representation. arXiv:2606.28854 \[stat.ML\].
+#' \doi{10.48550/arXiv.2606.28854}
 #'
 #' @examples
 #'

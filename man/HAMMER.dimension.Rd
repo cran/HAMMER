@@ -4,7 +4,7 @@
 \alias{HAMMER.dimension}
 \title{Selection of the latent dimension}
 \usage{
-HAMMER.dimension(X, maxdim, method = "MP", verbose = TRUE)
+HAMMER.dimension(X, maxdim, method = "MP", factor = 1, verbose = TRUE)
 }
 \arguments{
 \item{X}{Centered (possibly standardized) data \code{matrix}.}
@@ -14,6 +14,9 @@ considered dimension of the latent factor.}
 
 \item{method}{A \code{character} indicating the type of method to be
 used. Must be one of: "MP", "eigenratio", "growthratio", "meansignal".}
+
+\item{factor}{A \code{numeric} or \code{integer} indicating the scaling
+factor to be used in the "meansignal" method.}
 
 \item{verbose}{A \code{logical} indicating if output should be printed
 on screen.}
@@ -121,6 +124,10 @@ those dimensions whose eigenvalue exceeds the mean eigenvalue. Under our
 scaling, the mean eigenvalue
 is \eqn{1} and the method then concurs with the classic Guttman-Kaiser rule
 from the Psychometric literature (Kaiser, 1970).
+When \code{factor} is larger than 1 one retains those dimensions whose
+eigenvalue exceeds \eqn{1/}\code{factor}. This concurs with using the less
+conservative a priori estimate \eqn{\hat{\mathbf{\Psi}} =
+  \mathrm{diag}\big[\mathtt{var}(\mathbf{X})\big]/}\code{factor}.
 }
 
 Note that the implementation is efficient due to
@@ -179,8 +186,10 @@ Marchenko, V.A. and Pastur, L.A. (1967)
 The distribution of eigenvalues in certain sets of random matrices.
 Matematicheskii Sbornik, 72: 507–536.
 
-Peeters, C.F.W. (2026). Perspectives on latent factor
-indeterminacy and its implications for data representation.
+Peeters, C.F.W. (2026).
+Perspectives on Latent factor Indeterminacy and its Implications for
+Data Representation. arXiv:2606.28854 [stat.ML].
+\doi{10.48550/arXiv.2606.28854}
 }
 \seealso{
 \code{\link{HAMMER.estimate}}

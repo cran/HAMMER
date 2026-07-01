@@ -100,8 +100,10 @@ Mathematical & Statistical Psychology, 17: 65–70.
 Kaiser, H. F. (1958). The Varimax criterion for analytic rotation
 in factor analysis. Psychometrika, 23: 187–200.
 
-Peeters, C.F.W. (2026). Perspectives on latent factor
-indeterminacy and its implications for data representation.
+Peeters, C.F.W. (2026).
+Perspectives on Latent factor Indeterminacy and its Implications for
+Data Representation. arXiv:2606.28854 [stat.ML].
+\doi{10.48550/arXiv.2606.28854}
 }
 \seealso{
 \code{\link{HAMMER.dimension}}, \code{\link{HAMMER.score}}

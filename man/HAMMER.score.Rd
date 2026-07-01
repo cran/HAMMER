@@ -61,8 +61,10 @@ HAMMER.score(FA)
 
 }
 \references{
-Peeters, C.F.W. (2026). Perspectives on latent factor
-indeterminacy and its implications for data representation.
+Peeters, C.F.W. (2026).
+Perspectives on Latent factor Indeterminacy and its Implications for
+Data Representation. arXiv:2606.28854 [stat.ML].
+\doi{10.48550/arXiv.2606.28854}
 
 Thomson, G. (1939). The Factorial Analysis of Human Ability.
 London: University of Londen Press.
